@@ -34,9 +34,9 @@ return new class extends Migration
             $table->string('article')->unique();
             $table->string('name');
             $table->string('description');
-            $table->unsignInteger('price');
-            $table->unsignInteger('discount');
-            $table->unsignInteger('quantity');
+            $table->unsignedInteger('price');
+            $table->unsignedInteger('discount');
+            $table->unsignedInteger('quantity');
             $table->foreignId('seller_id')->constrained();
             $table->foreignId('manufacturer_id')->constrained();
             $table->foreignId('category_id')->constrained();

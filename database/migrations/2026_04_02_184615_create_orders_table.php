@@ -27,17 +27,17 @@ return new class extends Migration
             $table->id();
             $table->date('date_start');
             $table->date('date_end');
-            $table->foreignId('user_id')->contrained();
-            $table->foreignId('status_id')->contrained();
-            $table->foreignId('pickup_point_id')->contrained();
+            $table->foreignId('user_id')->constrained();
+            $table->foreignId('status_id')->constrained();
+            $table->foreignId('pickup_point_id')->constrained();
             $table->string('code');
         });
 
         Schema::create('order_details', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('product_id')->contrained();
-            $table->foreignId('order_id')->contrained()->onDelete('cascade');
-            $table->unsignInteger('quantity');
+            $table->foreignId('product_id')->constrained();
+            $table->foreignId('order_id')->constrained()->onDelete('cascade');
+            $table->unsignedInteger('quantity');
         });
     }
 
